@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>SPARK — Bausch Health</title>
+<style>
+:root {
+  --navy-900:#154E8A; --navy-800:#1A6FA3; --navy-700:#2E86C1; --navy-600:#378ADD;
+  --slate-700:#3B6FA8; --slate-500:#5A6070; --slate-400:#7B8194; --slate-300:#9EA3B0;
+  --slate-200:#C0C4CE; --slate-100:#E2E5EA; --slate-50:#F0F1F4;
+  --bg:#F4F5F7; --card:#FFFFFF; --card-alt:#F8F9FB;
+  --text-1:#1A1D23; --text-2:#444955; --text-3:#7B8194;
+  --up:#1A7A3A; --up-bg:#E8F5EC; --dn:#C0392B; --dn-bg:#FCEAE8;
+  --accent:#2E86C1; --accent-light:#E6F1FB;
+  --border:#E2E5EA; --border-light:#EEF0F3;
+  --r-sm:6px; --r-md:8px; --r-lg:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;height:100%;}
+body{font-family:Arial,Helvetica,sans-serif;background:#1A1D23;color:var(--text-1);-webkit-font-smoothing:antialiased;height:100%;min-height:100dvh;display:flex;justify-content:center;}
+
+/* ── App frame: fills real device viewport, capped on desktop ── */
+.app{width:100%;max-width:430px;height:100dvh;margin:0 auto;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+
+/* ── HOME ──────────────────────────── */
+#home{background:var(--bg);flex:1;display:flex;flex-direction:column;overflow:hidden;}
+#home.hidden{display:none;}
+.home-hdr{background:#2E86C1;padding:7px 8px 8px;}
+.home-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:7px;}
+.home-brand{display:flex;flex-direction:column;}
+.brand-pre{font-size:9px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.06em;}
+.brand-mark{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.4px;line-height:1.1;}
+.brand-sub{font-size:9px;font-weight:600;color:rgba(255,255,255,.75);letter-spacing:.06em;text-transform:uppercase;}
+.home-actions{display:flex;align-items:center;gap:4px;}
+.tog-group{display:flex;border:1px solid rgba(255,255,255,.45);border-radius:var(--r-sm);overflow:hidden;}
+.tog-btn{padding:4px 5px;font-size:10px;font-weight:600;color:rgba(255,255,255,.88);cursor:pointer;transition:all .12s;background:rgba(255,255,255,.08);}
+.tog-btn.active{background:#fff;color:#154E8A;}
+.icon-btn{width:30px;height:30px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.icon-btn svg{width:15px;height:15px;stroke:rgba(255,255,255,.95);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.home-welcome{margin-top:2px;font-size:11px;color:var(--slate-300);}
+.home-name{font-size:17px;font-weight:700;color:#fff;letter-spacing:-.2px;margin:1px 0 8px;}
+.home-refresh{display:flex;gap:7px;}
+.home-refresh span{font-size:10px;color:rgba(255,255,255,.82);}
+.home-refresh strong{color:#fff;font-weight:700;}
+.home-body{flex:1;overflow-y:auto;padding:8px;}
+.filter-stack{display:flex;flex-direction:column;gap:5px;margin-bottom:9px;}
+.filter-item{}
+.filter-label{font-size:10px;font-weight:700;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;}
+.filter-select{width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:5px 7px;font-size:13px;font-weight:500;color:var(--text-1);display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.filter-chev{font-size:11px;color:var(--slate-300);}
+.dash-btn{display:flex;align-items:center;justify-content:center;gap:5px;background:#2E86C1;border:none;border-radius:var(--r-md);padding:7px;font-size:14px;font-weight:700;color:#fff;cursor:pointer;width:100%;transition:background .12s;}
+.dash-btn:active{background:#1A6FA3;}
+.dash-btn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ── DASHBOARD ─────────────────────── */
+#dashboard{background:var(--bg);flex:1;display:none;flex-direction:column;overflow:hidden;}
+#dashboard.visible{display:flex;}
+.dash-hdr{background:#2E86C1;padding:10px 16px 0;flex-shrink:0;}
+.dash-hdr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;}
+.back-btn{display:flex;align-items:center;gap:3px;cursor:pointer;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.40);border-radius:var(--r-sm);padding:4px 5px;font-size:11px;font-weight:600;color:#fff;transition:background .12s;}
+.back-btn:active{background:rgba(255,255,255,.2);}
+.back-btn svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.dash-title{font-size:14px;font-weight:700;color:#fff;letter-spacing:-.2px;}
+.dash-territory{font-size:10px;color:rgba(255,255,255,.88);font-weight:500;}
+.sticky-tabs{display:flex;gap:0;background:#2E86C1;position:sticky;top:0;z-index:50;}
+.stab{flex:1;text-align:center;padding:5px 2px;font-size:10px;font-weight:500;color:rgba(255,255,255,.82);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;}
+.stab.active{color:#fff;border-bottom-color:#fff;font-weight:600;}
+.stab.stab-disabled{opacity:.38;cursor:not-allowed;pointer-events:none;}
+.stab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 1px 5px;font-weight:500;}
+.tab-icon{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.dash-scroll{flex:1;overflow-y:auto;scroll-behavior:smooth;}
+
+/* ── SECTIONS ──────────────────────── */
+.section{padding:7px 7px 3px;display:none;}
+.section.visible{display:block;}
+.section-anchor{display:block;height:0;visibility:hidden;}
+.sec-title{font-size:11px;font-weight:700;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;padding-bottom:5px;border-bottom:1px solid var(--border);}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:5px;}
+.card-hdr{padding:5px 7px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;}
+.card-t{font-size:11px;font-weight:700;color:var(--text-1);}
+.card-stamp{font-size:10px;color:var(--text-3);font-weight:500;}
+
+/* KPI cells */
+.k-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;}
+.k-cell{background:var(--card-alt);border:1px solid var(--border-light);border-radius:var(--r-sm);padding:5px 5px;}
+.k-lbl{font-size:10px;font-weight:600;color:var(--text-3);letter-spacing:.03em;margin-bottom:3px;}
+.k-val{font-size:17px;font-weight:700;color:var(--text-1);line-height:1;}
+.k-sub{font-size:10px;margin-top:3px;color:var(--text-3);}
+.k-up{color:var(--up)!important;} .k-dn{color:var(--dn)!important;}
+
+/* Overview 2-col */
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-items:stretch;}
+.ov-col{display:flex;flex-direction:column;gap:5px;min-height:0;height:100%;}
+.ov-att-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:5px 7px;}
+.ov-att-lbl{font-size:10px;font-weight:700;color:var(--text-3);letter-spacing:.03em;margin-bottom:3px;}
+.ov-att-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3px;}
+.ov-att-name{font-size:10px;font-weight:500;color:var(--text-2);}
+.ov-att-val{font-size:16px;font-weight:700;color:var(--text-1);}
+
+.ov-e-lbl{font-size:10px;font-weight:600;color:var(--text-3);margin-bottom:3px;}
+.ov-e-val{font-size:16px;font-weight:700;color:var(--text-1);line-height:1;}
+.ov-e-sub{font-size:10px;color:var(--text-3);margin-top:2px;}
+
+/* Attainment ring */
+.att-ring-row{padding:7px;display:flex;align-items:center;gap:7px;}
+.att-info{flex:1;}
+.att-pct{font-size:19px;font-weight:700;color:var(--text-1);}
+.att-goal{font-size:10px;color:var(--text-3);}
+.att-pace{font-size:10px;color:var(--up);margin-top:3px;}
+.att-chart-wrap{padding:3px 7px 5px;}
+.att-chart-wrap svg{display:block;}
+.chart-legend{display:flex;flex-wrap:wrap;gap:5px;font-size:10px;color:var(--text-3);margin-top:3px;padding:0 4px;}
+.leg-line{display:inline-block;width:14px;height:0;vertical-align:middle;margin-right:3px;}
+
+/* Sales time-bucket table */
+.rx-block{margin-bottom:5px;}
+.rx-block-title{font-size:11px;font-weight:700;color:#2E86C1;padding:5px 7px;background:var(--card-alt);border-bottom:1px solid var(--border);}
+.tb-table{width:100%;border-collapse:collapse;font-size:11px;}
+.tb-table th{font-size:10px;font-weight:700;color:var(--text-3);padding:3px 5px;text-align:right;background:var(--card-alt);border-bottom:1px solid var(--border);}
+.tb-table th:first-child{text-align:left;width:50px;}
+.tb-table td{padding:4px 5px;text-align:right;border-bottom:1px solid var(--border-light);color:var(--text-1);font-weight:500;}
+.tb-table td:first-child{text-align:left;font-weight:600;color:var(--text-2);font-size:10px;}
+.trend-wrap{padding:5px 7px 3px;}
+.trend-label{font-size:10px;font-weight:600;color:var(--text-3);margin-bottom:3px;}
+.comp-table{width:100%;border-collapse:collapse;font-size:11px;}
+.comp-table th{font-size:10px;font-weight:700;color:var(--text-3);padding:3px 5px;text-align:right;background:var(--card-alt);border-bottom:1px solid var(--border);}
+.comp-table th:first-child{text-align:left;}
+.comp-table td{padding:4px 5px;text-align:right;border-bottom:1px solid var(--border-light);color:var(--text-1);font-weight:500;}
+.comp-table td:first-child{text-align:left;font-weight:600;color:var(--text-2);}
+.view-more{text-align:center;font-size:10px;color:#2E86C1;padding:4px 0;cursor:pointer;font-weight:600;}
+
+/* Execution */
+.heat-section{padding:5px 7px;}
+.heat-grid{border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;}
+.heat-header{display:flex;background:var(--card-alt);}
+.heat-h-cell{flex:1;font-size:10px;color:var(--text-3);font-weight:700;padding:4px 3px;text-align:center;}
+.heat-row-inner{display:flex;}
+.heat-lbl{width:48px;flex-shrink:0;font-size:10px;font-weight:700;color:var(--text-2);padding:3px 4px;display:flex;align-items:center;border-right:1px solid var(--border);background:var(--card-alt);}
+.heat-cell{flex:1;height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;border-right:1px solid rgba(255,255,255,.6);}
+.heat-cell:last-child{border-right:none;}
+.heat-row-inner+.heat-row-inner .heat-lbl,
+.heat-row-inner+.heat-row-inner .heat-cell{border-top:1px solid var(--border);}
+
+/* HCP list */
+.hcp-item{display:flex;align-items:center;padding:5px 7px;border-bottom:1px solid var(--border-light);cursor:pointer;gap:5px;transition:background .1s;}
+.hcp-item:last-child{border-bottom:none;}
+.hcp-item:active{background:var(--card-alt);}
+.hcp-av{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:var(--slate-50);color:var(--slate-500);border:1px solid var(--border);}
+.hcp-info{flex:1;min-width:0;}
+.hcp-nm{font-size:11px;font-weight:600;color:#2E86C1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hcp-det{font-size:10px;color:var(--text-3);margin-top:1px;}
+.hcp-end{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;}
+.seg-badge{font-size:9px;font-weight:700;padding:2px 3px;border-radius:3px;letter-spacing:.03em;}
+.seg-high{background:var(--dn-bg);color:var(--dn);}
+.seg-med{background:#FDF3E3;color:#8B5A00;}
+.seg-low{background:var(--slate-50);color:var(--slate-500);}
+.seg-others{background:var(--accent-light);color:var(--accent);}
+.hcp-chev{font-size:11px;color:var(--slate-200);}
+
+/* ── Bottom sheet (KPI Pre-Call) ───── */
+.overlay{position:absolute;top:env(safe-area-inset-top);right:0;bottom:0;left:0;background:rgba(20,29,48,.5);z-index:100;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .2s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.sheet{width:100%;background:var(--bg);border-radius:14px 14px 0 0;max-height:78%;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s cubic-bezier(.32,.72,0,1);overflow:hidden;}
+.overlay.open .sheet{transform:translateY(0);}
+.sh-handle-row{padding:5px 0 0;display:flex;justify-content:center;flex-shrink:0;}
+.sh-handle{width:36px;height:4px;background:var(--slate-200);border-radius:2px;}
+.sh-hdr{background:#3C3489;padding:6px 8px;margin:6px 10px 0;border-radius:var(--r-lg);flex-shrink:0;}
+.sh-hdr-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2px;}
+.sh-name{font-size:14px;font-weight:700;color:#fff;}
+.sh-role{font-size:10px;color:var(--slate-300);margin-top:1px;}
+.sh-close{width:26px;height:26px;background:rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.sh-close svg{width:12px;height:12px;stroke:var(--slate-300);fill:none;stroke-width:2;stroke-linecap:round;}
+.sh-badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px;align-items:center;}
+.sh-pill{background:rgba(255,255,255,.1);border-radius:3px;padding:2px 4px;font-size:10px;color:var(--slate-300);font-weight:500;}
+.sh-seg-high{background:rgba(192,57,43,.3);color:#F5BFBA;font-weight:700;}
+.sh-seg-med{background:rgba(139,90,0,.3);color:#F5D88E;font-weight:700;}
+.sh-seg-low{background:rgba(123,129,148,.3);color:var(--slate-200);font-weight:700;}
+.sh-seg-others{background:rgba(46,107,138,.3);color:#A8D4E8;font-weight:700;}
+.sh-dates{display:flex;justify-content:space-between;padding-top:2px;margin-top:2px;border-top:1px solid rgba(255,255,255,.1);}
+.sh-d-lbl{font-size:9px;color:var(--slate-400);}
+.sh-d-val{font-size:10px;font-weight:600;color:var(--slate-100);margin-top:1px;}
+.sh-brand-bar{display:flex;margin:5px 10px 0;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--card);flex-shrink:0;}
+.sb-tab{flex:1;text-align:center;padding:5px 3px;font-size:10px;font-weight:600;color:var(--text-3);cursor:pointer;transition:all .12s;}
+.sb-tab.active{background:#2E86C1;color:#fff;}
+.sh-pills{display:flex;gap:4px;margin:5px 10px 0;flex-shrink:0;}
+.sp-tab{flex:1;text-align:center;padding:4px 3px;font-size:10px;border-radius:20px;background:var(--card);border:1px solid var(--border);color:var(--text-3);cursor:pointer;font-weight:600;transition:all .12s;}
+.sp-tab.active{background:#2E86C1;color:#fff;border-color:#2E86C1;}
+.sh-body{flex:1;overflow-y:auto;padding:3px 8px 8px;}
+.sh-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;margin-bottom:4px;}
+.sh-card-hdr{padding:3px 6px;border-bottom:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:center;}
+.sh-card-t{font-size:10px;font-weight:700;color:var(--text-1);}
+.sh-card-s{font-size:9px;color:var(--text-3);}
+.sh-tbl{width:100%;border-collapse:collapse;font-size:10px;}
+.sh-tbl th{font-size:9px;color:var(--text-3);font-weight:700;padding:3px 5px;text-align:right;background:var(--card-alt);}
+.sh-tbl th:first-child{text-align:left;}
+.sh-tbl td{padding:2px 5px;border-top:1px solid var(--border-light);color:var(--text-1);text-align:right;font-weight:500;}
+.sh-tbl td:first-child{text-align:left;font-weight:600;color:#2E86C1;}
+.sh-reached{display:flex;align-items:center;gap:3px;padding:5px 5px;border-bottom:1px solid var(--border-light);}
+.sh-r-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.sh-r-lbl{font-size:11px;font-weight:600;}
+.sh-exec-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:5px;}
+.sh-e-cell{background:var(--card-alt);border-radius:var(--r-sm);padding:4px 5px;}
+.sh-e-lbl{font-size:9px;color:var(--text-3);font-weight:600;margin-bottom:2px;}
+.sh-e-val{font-size:16px;font-weight:700;color:var(--text-1);}
+.donut-row{display:flex;align-items:center;gap:7px;padding:5px;}
+.donut-legend{flex:1;}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text-3);margin-bottom:3px;}
+.leg-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.payer-row{display:flex;align-items:center;padding:4px 5px;border-top:1px solid var(--border-light);font-size:10px;}
+.payer-nm{flex:1;color:var(--text-1);font-weight:500;}
+.payer-tp{font-size:9px;color:var(--text-3);width:55px;text-align:right;}
+.payer-vol{font-weight:600;color:var(--text-1);width:36px;text-align:right;}
+.sh-actions{display:flex;gap:5px;padding:5px 7px 8px;flex-shrink:0;border-top:1px solid var(--border);background:var(--card);}
+.btn-log{flex:2;background:#2E86C1;color:#fff;border:none;border-radius:var(--r-md);padding:7px;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;}
+.btn-log:active{background:#1A6FA3;}
+.btn-full{flex:1;background:transparent;color:var(--text-1);border:1px solid var(--border);border-radius:var(--r-md);padding:7px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;}
+
+
+
+/* Overview stacked Rx cards */
+.ov-rx-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:15.2px 12px;}
+.ov-rx-label{font-size:9px;font-weight:700;color:var(--text-3);letter-spacing:.05em;margin-bottom:4px;}
+.ov-rx-inline{display:flex;align-items:baseline;gap:3px;}
+.ov-rx-vol-big{font-size:16px;font-weight:700;color:var(--text-1);line-height:1;}
+.ov-rx-chg-big{font-size:10px;font-weight:600;}
+/* Taller exec items */
+.ov-exec-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;flex:1;min-height:0;}
+.ov-exec-item{padding:7px 7px;border-bottom:1px solid var(--border-light);flex:1;display:flex;flex-direction:column;justify-content:center;}
+.ov-exec-item:last-child{border-bottom:none;}
+.ov-e-val{font-size:18px;font-weight:700;color:var(--text-1);line-height:1;}
+/* Attainment values bigger */
+.ov-att-val{font-size:16px;font-weight:700;color:var(--text-1);}
+/* Ring stroke color → blue */
+
+.sh-section-lbl{font-size:10px;font-weight:700;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 3px;padding-bottom:2px;border-bottom:1px solid var(--border-light);}
+svg text{font-family:Arial,Helvetica,sans-serif;}
+
+/* ── CALL PLANNER / HCP FINDER ────────────────────── */
+.cp-prompt-card{display:flex;align-items:center;gap:5px;background:var(--accent-light);border:1px solid #C2DBF0;border-radius:var(--r-lg);padding:6px 6px;margin-bottom:5px;}
+.cp-prompt-icon{width:34px;height:34px;background:#fff;border-radius:var(--r-md);border:1px solid #C2DBF0;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cp-prompt-title{font-size:13px;font-weight:700;color:var(--navy-900);line-height:1.2;}
+.cp-prompt-sub{font-size:10px;color:var(--slate-500);margin-top:2px;font-weight:500;}
+
+.cp-filter-panel{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:5px 5px 3px;margin-bottom:5px;display:flex;flex-direction:column;gap:4px;}
+.cp-filter-divider{height:1px;background:var(--border-light);margin:2px 0;}
+.cp-filters{display:flex;flex-direction:column;gap:3px;margin-bottom:5px;}
+.cp-filter-row{display:flex;gap:5px;}
+.cp-filter-item{display:flex;flex-direction:column;gap:3px;}
+.cp-fs{font-size:11px;padding:5px 5px;}
+
+.cp-sort-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;}
+.cp-sortby{display:flex;align-items:center;gap:4px;}
+.cp-sort-lbl{font-size:10px;font-weight:600;color:var(--text-2);}
+.cp-sort-sel{display:flex;align-items:center;gap:3px;background:#2E86C1;color:#fff;border-radius:20px;padding:3px 5px;font-size:11px;font-weight:600;cursor:pointer;}
+.cp-sort-sel .filter-chev{color:rgba(255,255,255,.8);font-size:10px;}
+.cp-result-label{font-size:10px;font-weight:700;color:var(--text-3);letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px;}
+
+/* Brand swipe hint + slide animation */
+.sh-swipe-hint{display:flex;align-items:center;justify-content:center;gap:5px;padding:2px 0 0;font-size:9px;color:var(--slate-400);opacity:.55;font-weight:500;letter-spacing:.04em;text-transform:uppercase;flex-shrink:0;}
+.sh-swipe-hint svg{width:11px;height:11px;}
+.sh-swipe-hint.flash{animation:swipeFlash .9s ease-out;}
+@keyframes swipeFlash{0%{opacity:.55;}25%{opacity:1;color:#2E86C1;transform:scale(1.04);}100%{opacity:.55;}}
+.sh-body{transition:none;}
+.sh-body.swipe-l{animation:slideInL .28s cubic-bezier(.2,.7,.3,1);}
+.sh-body.swipe-r{animation:slideInR .28s cubic-bezier(.2,.7,.3,1);}
+@keyframes slideInL{0%{transform:translateX(28px);opacity:.5;}100%{transform:translateX(0);opacity:1;}}
+@keyframes slideInR{0%{transform:translateX(-28px);opacity:.5;}100%{transform:translateX(0);opacity:1;}}
+
+/* Native select styled to match filter-select divs */
+select.filter-select{appearance:none;-webkit-appearance:none;-moz-appearance:none;display:block;background-color:var(--card);background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3e%3cpath d='M2 4l4 4 4-4' stroke='%23667085' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 8px center;background-size:12px;padding-right:24px;color:var(--text-1);font-family:inherit;line-height:1.2;}
+select.filter-select:focus{outline:none;border-color:#2E86C1;}
+select.filter-select option{color:#1A1D23;background:#fff;font-size:11px;}
+
+.sb-tab{pointer-events:none;}
+.sh-comp-tbl{font-size:10px;}
+.sh-comp-tbl th{background:var(--navy-900,#1A2A4A);color:#fff;font-weight:700;text-align:left;padding:4px 5px;font-size:9px;}
+.sh-comp-tbl th:nth-child(n+2),.sh-comp-tbl td:nth-child(n+2){text-align:right;}
+.sh-comp-tbl td{padding:3px 5px;border-top:1px solid var(--border-light);font-size:10px;font-weight:600;}
+.sh-comp-tbl tr:first-child td{border-top:none;}
+.sh-comp-tbl .ar-up{color:var(--up);}
+.sh-comp-tbl .ar-dn{color:var(--dn);}
+.sh-comp-tbl .k-up{color:var(--up);}
+.sh-comp-tbl .k-dn{color:var(--dn);}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div id="home">
+  <div class="home-hdr">
+    <div class="home-top">
+      <div class="home-brand">
+        <div class="brand-pre">BAUSCH HEALTH</div>
+        <div style="display:flex;align-items:center;gap:7px;">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+            <rect width="32" height="32" rx="7" fill="rgba(255,255,255,0.15)"/>
+            <polygon points="18,4 10,18 16,18 14,28 22,14 16,14" fill="#fff"/>
+          </svg>
+          <div>
+            <div class="brand-mark">SPARK</div>
+            <div class="brand-sub">Sales Performance Analytics &amp; Reporting</div>
+          </div>
+        </div>
+      </div>
+      <div class="home-actions">
+        <div class="tog-group">
+          <div class="tog-btn active" data-act="togBtn">Self</div>
+          <div class="tog-btn" data-act="togBtn">Others</div>
+        </div>
+        <div class="icon-btn"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div class="icon-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+      </div>
+    </div>
+    <div class="home-welcome">Welcome,</div>
+    <div class="home-name">Brent Williams</div>
+    <div class="home-refresh">
+      <span>Latest Refresh Date: <strong>06/12</strong></span>
+      <span>Next Refresh Date: <strong>06/19</strong></span>
+    </div>
+  </div>
+  <div class="home-body">
+    <div class="filter-stack">
+      <div class="filter-item">
+        <div class="filter-label">Team</div>
+        <div class="filter-select">APEX <span class="filter-chev">▾</span></div>
+      </div>
+      <div class="filter-item">
+        <div class="filter-label">Geography</div>
+        <div class="filter-select">T: ATLANTA NORTH <span class="filter-chev">▾</span></div>
+      </div>
+      <div class="filter-item">
+        <div class="filter-label">Brand</div>
+        <div class="filter-select">CABTREO <span class="filter-chev">▾</span></div>
+      </div>
+    </div>
+    <button class="dash-btn" data-act="enterDashboard">
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      Go to Dashboard
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<div id="dashboard">
+  <div class="dash-hdr">
+    <div class="dash-hdr-top">
+      <div class="back-btn" data-act="goHome">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Home
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;justify-content:flex-end;">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="7" fill="rgba(255,255,255,0.2)"/>
+            <polygon points="18,4 10,18 16,18 14,28 22,14 16,14" fill="#fff"/>
+          </svg>
+          <div style="text-align:right;">
+          <div class="dash-title">SPARK</div>
+        <div class="dash-territory">T: Atlanta North · As of 06/12</div>
+      </div></div>
+    </div>
+  </div>
+  <div class="sticky-tabs" id="stickyTabs">
+    <div class="stab active" data-act="switchTab" data-tab="overview">
+      <svg class="tab-icon" viewBox="0 0 20 20"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>
+      Overview
+    </div>
+    <div class="stab" data-act="switchTab" data-tab="attainment">
+      <svg class="tab-icon" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" stroke-width="1.5" fill="none"/><path d="M10 10 L10 4" stroke-width="1.5" stroke-linecap="round"/><path d="M10 10 L14 13" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Attainment
+    </div>
+    <div class="stab" data-act="switchTab" data-tab="sales">
+      <svg class="tab-icon" viewBox="0 0 20 20"><polyline points="2,15 7,9 11,12 18,4" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><polyline points="14,4 18,4 18,8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Sales
+    </div>
+    <div class="stab" data-act="switchTab" data-tab="execution">
+      <svg class="tab-icon" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="2.5" rx="1.25"/><rect x="2" y="8.75" width="11" height="2.5" rx="1.25"/><rect x="2" y="13.5" width="7" height="2.5" rx="1.25"/></svg>
+      Execution
+    </div>
+    <div class="stab" data-act="switchTab" data-tab="callplanner">
+      <svg class="tab-icon" viewBox="0 0 20 20"><circle cx="8" cy="6" r="3.5" fill="none" stroke-width="1.5"/><path d="M2 17c0-3.3 2.7-6 6-6" stroke-width="1.5" fill="none" stroke-linecap="round"/><polyline points="12,13 14,15 18,11" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      HCP Finder
+    </div>
+  </div>
+  <div class="dash-scroll" id="dashScroll">
+
+    <!-- ─── OVERVIEW ─── -->
+        <div class="section visible" data-section="overview" id="sec-overview">
+      <div class="sec-title">Overview</div>
+      <div class="ov-grid">
+        <div class="ov-col">
+          <div class="ov-att-card">
+            <div class="ov-att-lbl">ATTAINMENT · QTD</div>
+            <div class="ov-att-row"><span class="ov-att-name">Self</span><span class="ov-att-val">89.5%</span></div>
+            <div class="ov-att-row"><span class="ov-att-name">National</span><span class="ov-att-val" style="color:var(--text-2);font-size:12px;">92.6%</span></div>
+          </div>
+          <div class="ov-rx-card">
+            <div class="ov-rx-label">TRx · 13WK</div>
+            <div class="ov-rx-inline"><span class="ov-rx-vol-big">2.5K</span><span class="ov-rx-chg-big k-up">▲ 1.2%</span></div>
+          </div>
+          <div class="ov-rx-card">
+            <div class="ov-rx-label">NRx · 13WK</div>
+            <div class="ov-rx-inline"><span class="ov-rx-vol-big">842</span><span class="ov-rx-chg-big k-up">▲ 1.4%</span></div>
+          </div>
+          <div class="ov-rx-card">
+            <div class="ov-rx-label">NBRx · 13WK</div>
+            <div class="ov-rx-inline"><span class="ov-rx-vol-big">318</span><span class="ov-rx-chg-big k-up">▲ 3.2%</span></div>
+          </div>
+        </div>
+        <div class="ov-col">
+          <div class="ov-exec-card">
+            <div class="ov-exec-item"><div class="ov-e-lbl">REACH %</div><div class="ov-e-val">46%</div><div class="ov-e-sub">High: 63%</div></div>
+            <div class="ov-exec-item"><div class="ov-e-lbl">CALLS / DAY</div><div class="ov-e-val">11.7</div><div class="ov-e-sub">Avg this period</div></div>
+            <div class="ov-exec-item"><div class="ov-e-lbl">TOTAL CALLS</div><div class="ov-e-val">111</div><div class="ov-e-sub">MTD completed</div></div>
+            <div class="ov-exec-item"><div class="ov-e-lbl">TARGET CALLS</div><div class="ov-e-val">102</div><div class="ov-e-sub">Assigned</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ATTAINMENT ─── -->
+        <div class="section" data-section="attainment" id="sec-attainment">
+      <div class="sec-title">Attainment</div>
+      <div class="card">
+        <div class="att-ring-row">
+          <svg width="64" height="64" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="26" fill="none" stroke="var(--slate-100)" stroke-width="7"/>
+            <circle cx="32" cy="32" r="26" fill="none" stroke="#2E86C1" stroke-width="7" stroke-dasharray="163.4" stroke-dashoffset="17.2" stroke-linecap="round" transform="rotate(-90 32 32)"/>
+            <text x="32" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#1A6FA3">89%</text>
+          </svg>
+          <div class="att-info">
+            <div style="font-size:9px;color:var(--text-3);font-weight:600;">QTD ATTAINMENT · PROJECTED</div>
+            <div class="att-pct">89.52%</div>
+            <div class="att-goal">Goal: 100% · Nation: 92.55%</div>
+            <div class="att-pace">On pace for ~91% EOP</div>
+          </div>
+        </div>
+        <div class="k-grid">
+          <div class="k-cell"><div class="k-lbl">Sales / Wk Actual</div><div class="k-val">185</div><div class="k-sub k-dn">Goal: 206</div></div>
+          <div class="k-cell"><div class="k-lbl">Required / Wk</div><div class="k-val">255</div><div class="k-sub">For 100% att.</div></div>
+          <div class="k-cell"><div class="k-lbl">PTD Sales</div><div class="k-val">1,663</div><div class="k-sub">Goal: 1,857</div></div>
+          <div class="k-cell"><div class="k-lbl">Quarterly Goal</div><div class="k-val">2,683</div><div class="k-sub">4 wks remain</div></div>
+        </div>
+      </div>
+
+      <!-- 4-line trend chart -->
+      <div class="card">
+        <div class="card-hdr"><span class="card-t">Cumulative Sales Trend</span><span class="card-stamp">QTD · CABTREO</span></div>
+        <div class="att-chart-wrap">
+          <svg width="100%" height="130" viewBox="0 0 340 130" preserveAspectRatio="none">
+            <!-- Y axis labels -->
+            <text x="0" y="12" font-size="8" fill="#7B8194" font-weight="500">4K</text>
+            <text x="0" y="44" font-size="8" fill="#7B8194" font-weight="500">3K</text>
+            <text x="0" y="76" font-size="8" fill="#7B8194" font-weight="500">2K</text>
+            <text x="0" y="108" font-size="8" fill="#7B8194" font-weight="500">1K</text>
+            <!-- grid lines -->
+            <line x1="22" y1="10" x2="340" y2="10" stroke="#EEF0F3" stroke-width="0.5"/>
+            <line x1="22" y1="42" x2="340" y2="42" stroke="#EEF0F3" stroke-width="0.5"/>
+            <line x1="22" y1="74" x2="340" y2="74" stroke="#EEF0F3" stroke-width="0.5"/>
+            <line x1="22" y1="106" x2="340" y2="106" stroke="#EEF0F3" stroke-width="0.5"/>
+            <!-- Line 1: Actual/Projected (13 points, solid blue) -->
+            <polyline points="28,118 54,115 80,112 106,108 132,104 158,100 184,96 210,91 236,86 262,80 288,76 314,72 340,68"
+              fill="none" stroke="#2E86C1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- projected dashed extension -->
+            <polyline points="262,80 288,76 314,72 340,68"
+              fill="none" stroke="#2E86C1" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+            <!-- 13 dot markers on actual -->
+            <circle cx="28" cy="118" r="2" fill="#2E86C1"/>
+            <circle cx="54" cy="115" r="2" fill="#2E86C1"/>
+            <circle cx="80" cy="112" r="2" fill="#2E86C1"/>
+            <circle cx="106" cy="108" r="2" fill="#2E86C1"/>
+            <circle cx="132" cy="104" r="2" fill="#2E86C1"/>
+            <circle cx="158" cy="100" r="2" fill="#2E86C1"/>
+            <circle cx="184" cy="96" r="2" fill="#2E86C1"/>
+            <circle cx="210" cy="91" r="2" fill="#2E86C1"/>
+            <circle cx="236" cy="86" r="2" fill="#2E86C1"/>
+            <circle cx="262" cy="80" r="2" fill="#2E86C1"/>
+            <circle cx="288" cy="76" r="2" fill="#2E86C1"/>
+            <circle cx="314" cy="72" r="2" fill="#2E86C1"/>
+            <circle cx="340" cy="68" r="2" fill="#2E86C1"/>
+            <!-- Line 2: 100% Att pace (dashed magenta, diverges from pt 10) -->
+            <polyline points="262,80 288,62 314,42 340,18"
+              fill="none" stroke="#9B59B6" stroke-width="1.8" stroke-dasharray="6 3" stroke-linecap="round"/>
+            <circle cx="262" cy="80" r="2" fill="#9B59B6"/>
+            <circle cx="288" cy="62" r="2" fill="#9B59B6"/>
+            <circle cx="314" cy="42" r="2" fill="#9B59B6"/>
+            <circle cx="340" cy="18" r="2" fill="#9B59B6"/>
+            <!-- Line 3: 120% Att pace (dotted olive, diverges from pt 10) -->
+            <polyline points="262,80 288,54 314,28 340,4"
+              fill="none" stroke="#7D8C3A" stroke-width="1.8" stroke-dasharray="2 3" stroke-linecap="round"/>
+            <circle cx="262" cy="80" r="2" fill="#7D8C3A"/>
+            <circle cx="288" cy="54" r="2" fill="#7D8C3A"/>
+            <circle cx="314" cy="28" r="2" fill="#7D8C3A"/>
+            <circle cx="340" cy="4" r="2" fill="#7D8C3A"/>
+            <!-- X axis labels (13 weeks) -->
+            <text x="28" y="128" font-size="6" fill="#7B8194" text-anchor="middle">Apr 03</text>
+            <text x="80" y="128" font-size="6" fill="#7B8194" text-anchor="middle">Apr 10</text>
+            <text x="132" y="128" font-size="6" fill="#7B8194" text-anchor="middle">Apr 17</text>
+            <text x="184" y="128" font-size="6" fill="#7B8194" text-anchor="middle">May 01</text>
+            <text x="236" y="128" font-size="6" fill="#7B8194" text-anchor="middle">May 15</text>
+            <text x="288" y="128" font-size="6" fill="#7B8194" text-anchor="middle">Jun 05</text>
+            <text x="340" y="128" font-size="6" fill="#7B8194" text-anchor="end">Jun 26</text>
+          </svg>
+          <div class="chart-legend">
+            <span><span class="leg-line" style="border-top:2px solid #1A8A7A;"></span>Actual / Projected</span>
+            <span><span class="leg-line" style="border-top:2px dashed #9B59B6;"></span>100% Att.</span>
+            <span><span class="leg-line" style="border-top:2px dotted #7D8C3A;"></span>120% Att.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SALES ─── -->
+        <div class="section" data-section="sales" id="sec-sales">
+      <div class="sec-title">Sales</div>
+
+      <!-- TRx Block -->
+      <div class="card rx-block">
+        <div class="rx-block-title">TRx</div>
+        <table class="tb-table">
+          <tr><th></th><th>4Wk</th><th>13Wk</th><th>QTD</th><th>YTD</th></tr>
+          <tr><td>TRx</td><td>724</td><td>2,236</td><td>1,663</td><td>4,812</td></tr>
+          <tr><td>%Chg</td><td class="k-up">+2.4%</td><td class="k-up">+1.2%</td><td class="k-up">+0.8%</td><td class="k-up">+1.6%</td></tr>
+        </table>
+        <div class="trend-wrap">
+          <div class="trend-label">TRx 13-week trend</div>
+          <svg width="100%" height="40" viewBox="0 0 280 58" preserveAspectRatio="none">
+            <defs><linearGradient id="gGrnTRx" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A7A3A" stop-opacity="0.18"/><stop offset="100%" stop-color="#1A7A3A" stop-opacity="0.04"/></linearGradient></defs>
+            <polygon points="0,24 22,20 44,42 66,52 88,42 110,28 132,34 154,26 176,32 198,30 220,38 242,18 280,12 280,58 0,58" fill="url(#gGrnTRx)"/>
+            <polyline points="0,24 22,20 44,42 66,52 88,42 110,28 132,34 154,26 176,32 198,30 220,38 242,18 280,12" fill="none" stroke="#1A7A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div style="display:flex;align-items:center;gap:4px;font-size:9px;color:var(--up);font-weight:600;margin-top:4px;">▲ Growing trend</div>
+        </div>
+        <table class="comp-table">
+          <tr><th>Brand</th><th>TRx</th><th>TRx Vol Chg</th><th>%TRx Mkt Shr</th></tr>
+          <tr><td>CABTREO</td><td>2.2K</td><td class="k-dn">-754.2 ▼</td><td>19.5%</td></tr>
+          <tr><td>CLINDA BP TOTAL</td><td>2.6K</td><td class="k-dn">-109.8 ▼</td><td>23.4%</td></tr>
+          <tr><td>WINLEVI</td><td>2.4K</td><td class="k-up">+713.3 ▲</td><td>21.2%</td></tr>
+          <tr><td>ARAZLO</td><td>1.2K</td><td class="k-dn">-6.8 ▼</td><td>10.7%</td></tr>
+          <tr><td>AKLIEF</td><td>1.2K</td><td class="k-dn">-313.1 ▼</td><td>10.6%</td></tr>
+          <tr><td>EPIDUO</td><td>1.1K</td><td class="k-dn">-31.4 ▼</td><td>9.4%</td></tr>
+          <tr><td>ADAPALENE</td><td>277.6</td><td class="k-dn">-11.7 ▼</td><td>2.5%</td></tr>
+        </table>
+      </div>
+
+      <!-- NRx Block -->
+      <div class="card rx-block">
+        <div class="rx-block-title">NRx</div>
+        <table class="tb-table">
+          <tr><th></th><th>4Wk</th><th>13Wk</th><th>QTD</th><th>YTD</th></tr>
+          <tr><td>NRx</td><td>268</td><td>842</td><td>620</td><td>1,780</td></tr>
+          <tr><td>%Chg</td><td class="k-up">+1.2%</td><td class="k-up">+1.4%</td><td class="k-up">+0.8%</td><td class="k-up">+2.1%</td></tr>
+        </table>
+        <div class="trend-wrap">
+          <div class="trend-label">NRx 13-week trend</div>
+          <svg width="100%" height="40" viewBox="0 0 280 58" preserveAspectRatio="none">
+            <defs><linearGradient id="gRed1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C0392B" stop-opacity="0.18"/><stop offset="100%" stop-color="#C0392B" stop-opacity="0.04"/></linearGradient></defs>
+            <polygon points="0,28 22,32 44,46 66,52 88,40 110,46 132,30 154,40 176,28 198,38 220,18 242,42 280,22 280,58 0,58" fill="url(#gRed1)"/>
+            <polyline points="0,28 22,32 44,46 66,52 88,40 110,46 132,30 154,40 176,28 198,38 220,18 242,42 280,22" fill="none" stroke="#C0392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div style="display:flex;align-items:center;gap:4px;font-size:9px;color:var(--dn);font-weight:600;margin-top:4px;">▼ Declining trend</div>
+        </div>
+        <table class="comp-table">
+          <tr><th>Brand</th><th>NRx</th><th>NRx Vol Chg</th><th>%NRx Mkt Shr</th></tr>
+          <tr><td>CABTREO</td><td>1.3K</td><td class="k-dn">-212.5 ▼</td><td>19.7%</td></tr>
+          <tr><td>CLINDA BP TOTAL</td><td>1.8K</td><td class="k-up">+33.9 ▲</td><td>27.4%</td></tr>
+          <tr><td>WINLEVI</td><td>1.1K</td><td class="k-up">+111.4 ▲</td><td>16.2%</td></tr>
+          <tr><td>AKLIEF</td><td>730.6</td><td class="k-dn">-46.9 ▼</td><td>11.0%</td></tr>
+          <tr><td>ARAZLO</td><td>705.3</td><td class="k-dn">-102.7 ▼</td><td>10.6%</td></tr>
+          <tr><td>EPIDUO</td><td>647.6</td><td class="k-up">+20.1 ▲</td><td>9.7%</td></tr>
+          <tr><td>ADAPALENE</td><td>182.7</td><td class="k-dn">-6.3 ▼</td><td>2.7%</td></tr>
+        </table>
+      </div>
+
+      <!-- NBRx Block -->
+      <div class="card rx-block">
+        <div class="rx-block-title">NBRx</div>
+        <table class="tb-table">
+          <tr><th></th><th>4Wk</th><th>13Wk</th><th>QTD</th><th>YTD</th></tr>
+          <tr><td>NBRx</td><td>102</td><td>318</td><td>234</td><td>680</td></tr>
+          <tr><td>%Chg</td><td class="k-up">+4.1%</td><td class="k-up">+3.2%</td><td class="k-up">+2.9%</td><td class="k-up">+3.8%</td></tr>
+        </table>
+        <div class="trend-wrap">
+          <div class="trend-label">NBRx 13-week trend</div>
+          <svg width="100%" height="40" viewBox="0 0 280 58" preserveAspectRatio="none">
+            <defs><linearGradient id="gRed2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C0392B" stop-opacity="0.18"/><stop offset="100%" stop-color="#C0392B" stop-opacity="0.04"/></linearGradient></defs>
+            <polygon points="0,32 22,36 44,30 66,18 88,32 110,46 132,28 154,40 176,30 198,42 220,18 242,38 280,26 280,58 0,58" fill="url(#gRed2)"/>
+            <polyline points="0,32 22,36 44,30 66,18 88,32 110,46 132,28 154,40 176,30 198,42 220,18 242,38 280,26" fill="none" stroke="#C0392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div style="display:flex;align-items:center;gap:4px;font-size:9px;color:var(--dn);font-weight:600;margin-top:4px;">▼ Declining trend</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ─── EXECUTION ─── -->
+        <div class="section" data-section="execution" id="sec-execution">
+      <div class="sec-title">Execution</div>
+      <div class="card">
+        <div class="card-hdr"><span class="card-t">Call Activity</span><span class="card-stamp">MTD · As of 06/12</span></div>
+        <div class="k-grid">
+          <div class="k-cell"><div class="k-lbl">% Reach Overall</div><div class="k-val">46%</div><div class="k-sub">High: 63%</div></div>
+          <div class="k-cell"><div class="k-lbl">Calls / Day</div><div class="k-val">11.7</div><div class="k-sub">Target: 4.4</div></div>
+          <div class="k-cell"><div class="k-lbl">Suggestions Done</div><div class="k-val">42</div><div class="k-sub k-up">49% completed</div></div>
+          <div class="k-cell"><div class="k-lbl">Zero Call Days</div><div class="k-val">0</div><div class="k-sub k-up">On track</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><span class="card-t">% Reach by Segment</span><span class="card-stamp">JUBLIA</span></div>
+        <div class="heat-section">
+          <div class="heat-grid">
+            <div class="heat-header">
+              <div class="heat-h-cell" style="width:48px;flex-shrink:0;border-right:1px solid var(--border);"></div>
+              <div class="heat-h-cell">ALL</div><div class="heat-h-cell">D</div><div class="heat-h-cell">NP/PA</div><div class="heat-h-cell">POD</div>
+            </div>
+            <div class="heat-row-inner">
+              <div class="heat-lbl">ALL</div>
+              <div class="heat-cell" style="background:#B5D4F4;color:#1A6FA3;">46%</div>
+              <div class="heat-cell" style="background:#B5D4F4;color:#1A6FA3;">48%</div>
+              <div class="heat-cell" style="background:#85B7EB;color:#154E8A;">43%</div>
+              <div class="heat-cell" style="background:#378ADD;color:#154E8A;">57%</div>
+            </div>
+            <div class="heat-row-inner">
+              <div class="heat-lbl">HIGH</div>
+              <div class="heat-cell" style="background:#378ADD;color:#154E8A;">63%</div>
+              <div class="heat-cell" style="background:#2E86C1;color:#E6F1FB;">75%</div>
+              <div class="heat-cell" style="background:#378ADD;color:#154E8A;">60%</div>
+              <div class="heat-cell" style="background:#D5DBDF;color:var(--text-2);">33%</div>
+            </div>
+            <div class="heat-row-inner">
+              <div class="heat-lbl">MED</div>
+              <div class="heat-cell" style="background:#85B7EB;color:#154E8A;">43%</div>
+              <div class="heat-cell" style="background:#B5D4F4;color:#1A6FA3;">50%</div>
+              <div class="heat-cell" style="background:#D5DBDF;color:var(--text-2);">36%</div>
+              <div class="heat-cell" style="background:#ECEEF0;color:var(--text-3);">0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─── HCP FINDER ─── -->
+    <div class="section" data-section="callplanner" id="sec-callplanner">
+      <div class="sec-title">HCP Finder</div>
+
+      <!-- Header prompt -->
+      <div class="cp-prompt-card">
+        <div class="cp-prompt-icon">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#2E86C1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6" r="3.5"/><path d="M2 17c0-3.3 2.7-6 6-6"/><polyline points="12,13 14,15 18,11" stroke-width="2"/></svg>
+        </div>
+        <div class="cp-prompt-text">
+          <div class="cp-prompt-title">Who should I call today?</div>
+          <div class="cp-prompt-sub">Ranked by segment priority &amp; days since last contact</div>
+        </div>
+      </div>
+
+      <!-- Filter panel -->
+      <div class="cp-filter-panel">
+
+        <!-- Group 2: Target · Reach · Rating -->
+        <div class="cp-filter-row">
+          <div class="cp-filter-item" style="flex:1;">
+            <div class="filter-label">Target</div>
+            <select class="filter-select cp-fs"><option>Y</option><option>N</option></select>
+          </div>
+          <div class="cp-filter-item" style="flex:1;">
+            <div class="filter-label">Reach</div>
+            <select class="filter-select cp-fs"><option>Y</option><option>N</option></select>
+          </div>
+          <div class="cp-filter-item" style="flex:1;">
+            <div class="filter-label">Rating</div>
+            <select class="filter-select cp-fs"><option>10</option><option>9</option><option>8</option><option>7</option><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+          </div>
+        </div>
+
+        <div class="cp-filter-divider"></div>
+
+        <!-- Group 3: HCP Name + NPI ID -->
+        <div class="cp-filter-row">
+          <div class="cp-filter-item" style="flex:1.4;">
+            <div class="filter-label">HCP Name</div>
+            <select class="filter-select cp-fs"><option selected>All HCPs</option><option>James Livingston, DPM</option><option>Sonya Bellamy, MD</option><option>Reagon Morgan, NP</option><option>Catherine Carlson, PA</option><option>Johnathan Chappell, MD</option><option>David Kim, MD</option><option>Patricia Chen, DO</option></select>
+          </div>
+          <div class="cp-filter-item" style="flex:1;">
+            <div class="filter-label">NPI ID</div>
+            <select class="filter-select cp-fs"><option selected>All</option><option>1801907696</option><option>1457389120</option><option>1689230147</option><option>1730845921</option><option>1962034817</option><option>1845671209</option><option>1573902846</option></select>
+          </div>
+        </div>
+
+        <!-- Group 3 continued: State · City · ZIP · Address -->
+        <div class="cp-filter-row">
+          <div class="cp-filter-item" style="flex:1;">
+            <div class="filter-label">State</div>
+            <select class="filter-select cp-fs"><option selected>All</option><option>Georgia</option><option>Alabama</option><option>Tennessee</option><option>South Carolina</option><option>North Carolina</option><option>Florida</option></select>
+          </div>
+          <div class="cp-filter-item" style="flex:1;">
+            <div class="filter-label">City</div>
+            <select class="filter-select cp-fs"><option selected>All</option><option>Atlanta</option><option>Lawrenceville</option><option>Alpharetta</option><option>Marietta</option><option>Dunwoody</option><option>Roswell</option><option>Sandy Springs</option><option>Duluth</option><option>Johns Creek</option></select>
+          </div>
+          <div class="cp-filter-item" style="flex:1;">
+            <div class="filter-label">ZIP</div>
+            <select class="filter-select cp-fs"><option selected>All</option><option>30043</option><option>30024</option><option>30097</option><option>30022</option><option>30009</option><option>30075</option><option>30328</option><option>30338</option><option>30350</option></select>
+          </div>
+        </div>
+        <div class="cp-filter-item">
+          <div class="filter-label">Address</div>
+          <select class="filter-select cp-fs"><option selected>All</option><option>575 Professional Dr, Lawrenceville GA</option><option>1240 Old Peachtree Rd, Alpharetta GA</option><option>2200 Northside Dr, Atlanta GA</option><option>4400 N Point Pkwy, Alpharetta GA</option><option>3300 Old Milton Pkwy, Alpharetta GA</option><option>5050 Research Ct, Suwanee GA</option></select>
+        </div>
+
+      </div><!-- /cp-filter-panel -->
+
+      <!-- Sort By + result count bar -->
+      <div class="cp-sort-bar">
+        <div class="cp-result-label" style="margin-bottom:0;">7 HCPs</div>
+        <div class="cp-sortby">
+          <span class="cp-sort-lbl">Sort By:</span>
+          <div class="cp-sort-sel">TRx <span class="filter-chev">▾</span></div>
+        </div>
+      </div>
+
+      <!-- HCP Cards -->
+      <div class="card">
+        <div data-act="openSheet" data-key="sonya" class="hcp-item">
+          <div class="hcp-av">SB</div>
+          <div class="hcp-info">
+            <div class="hcp-nm">Sonya Bellamy</div>
+            <div class="hcp-det">Dermatologist · Last: 07/24/25 · 336 days ago</div>
+          </div>
+          <div class="hcp-end"><span class="seg-badge seg-high">HIGH</span><span class="hcp-chev">›</span></div>
+        </div>
+        <div data-act="openSheet" data-key="james" class="hcp-item">
+          <div class="hcp-av">JL</div>
+          <div class="hcp-info">
+            <div class="hcp-nm">James Livingston</div>
+            <div class="hcp-det">Podiatrist · Last: 06/11/26 · 14 days ago</div>
+          </div>
+          <div class="hcp-end"><span class="seg-badge seg-high">HIGH</span><span class="hcp-chev">›</span></div>
+        </div>
+        <div data-act="openSheet" data-key="reagon" class="hcp-item">
+          <div class="hcp-av">RM</div>
+          <div class="hcp-info">
+            <div class="hcp-nm">Reagon Morgan</div>
+            <div class="hcp-det">NP/PA · Last: 04/23/26 · 63 days ago</div>
+          </div>
+          <div class="hcp-end"><span class="seg-badge seg-med">MED</span><span class="hcp-chev">›</span></div>
+        </div>
+        <div data-act="openSheet" data-key="catherine" class="hcp-item">
+          <div class="hcp-av">CC</div>
+          <div class="hcp-info">
+            <div class="hcp-nm">Catherine Carlson</div>
+            <div class="hcp-det">NP/PA · Never called</div>
+          </div>
+          <div class="hcp-end"><span class="seg-badge seg-low">LOW</span><span class="hcp-chev">›</span></div>
+        </div>
+        <div class="view-more">View all HCPs →</div>
+      </div>
+    </div>
+
+
+  </div><!-- /dash-scroll -->
+
+  <!-- Bottom sheet overlay -->
+  <div class="overlay" id="overlay" data-act="overlayClick">
+    <div class="sheet">
+      <div class="sh-handle-row"><div class="sh-handle"></div></div>
+      <div class="sh-hdr">
+        <div class="sh-hdr-top">
+          <div><div class="sh-name" id="sh-name">James Livingston</div><div class="sh-role" id="sh-role">Podiatrist · NPI 1801907696</div></div>
+          <div class="sh-close" data-act="closeSheet"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+        </div>
+        <div class="sh-badges">
+          <span class="sh-pill sh-seg-high" id="sh-seg">HIGH</span>
+          <span class="sh-pill" id="sh-rating">Rating: 9</span>
+          <span class="sh-pill" id="sh-addr" style="font-size:8px;">575 Professional Dr, Lawrenceville GA</span>
+        </div>
+        <div class="sh-dates">
+          <div><div class="sh-d-lbl">Last sample drop</div><div class="sh-d-val" id="sh-sample">29 Jan 2026</div></div>
+          <div style="text-align:right;"><div class="sh-d-lbl">Last called</div><div class="sh-d-val" id="sh-lastcall">11 Jun 2026</div></div>
+        </div>
+      </div>
+      <div class="sh-brand-bar">
+        <div class="sb-tab active" data-brand="JUBLIA">JUBLIA</div>
+        <div class="sb-tab" data-brand="CABTREO">CABTREO</div>
+        <div class="sb-tab" data-brand="SILIQ">SILIQ</div>
+      </div>
+
+      <div class="sh-swipe-hint">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8,4 4,10 8,16"/></svg>
+        Swipe to change brand
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="12,4 16,10 12,16"/></svg>
+      </div>
+      <div class="sh-body">
+        <div class="sh-section-lbl">Sales</div>
+          <div class="sh-card">
+            <div class="sh-card-hdr"><span class="sh-card-t">Sales Trend · <span id="sh-comp-brand">JUBLIA</span></span><span class="sh-card-s">13wk · as of 05/29</span></div>
+            <div style="padding:8px 10px 4px;">
+              <svg width="100%" height="54" viewBox="0 0 240 54" id="sh-spark">
+                <defs>
+                  <linearGradient id="shGradRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C0392B" stop-opacity="0.2"/><stop offset="100%" stop-color="#C0392B" stop-opacity="0.03"/></linearGradient>
+                  <linearGradient id="shGradGrn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A7A3A" stop-opacity="0.2"/><stop offset="100%" stop-color="#1A7A3A" stop-opacity="0.03"/></linearGradient>
+                </defs>
+                <polygon id="sp-area" points="" fill="url(#shGradGrn)"/>
+                <polyline id="sp-bhc" points="" fill="none" stroke="#1A7A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div id="sh-trend-label" style="display:flex;align-items:center;gap:4px;font-size:9px;font-weight:600;margin-top:3px;color:var(--up);">▲ Growing trend</div>
+            </div>
+            <table class="sh-tbl sh-comp-tbl" id="sh-comp-tbl">
+              <thead><tr><th>Brand</th><th>TRx</th><th>TRx Vol Chg</th><th>%Mkt Shr</th><th>%Mkt Shr Chg</th></tr></thead>
+              <tbody id="sh-comp-tbody"></tbody>
+            </table>
+          </div>
+        <div class="sh-section-lbl">Execution</div>
+          <div class="sh-card">
+            <div class="sh-reached" id="sh-reached-wrap">
+              <div class="sh-r-dot" id="sh-r-dot" style="background:var(--up);"></div>
+              <div class="sh-r-lbl" id="sh-r-lbl" style="color:var(--up);">Reached this period</div>
+            </div>
+            <div class="sh-exec-grid">
+              <div class="sh-e-cell"><div class="sh-e-lbl">Calls Assigned</div><div class="sh-e-val" id="sh-ca">2</div></div>
+              <div class="sh-e-cell"><div class="sh-e-lbl">Calls MTD</div><div class="sh-e-val" id="sh-cm">1</div></div>
+              <div class="sh-e-cell"><div class="sh-e-lbl">Calls QTD</div><div class="sh-e-val" id="sh-cq">3</div></div>
+              <div class="sh-e-cell"><div class="sh-e-lbl">Calls 13wk</div><div class="sh-e-val" id="sh-c13">3</div></div>
+            </div>
+            <div style="padding:0 8px 8px;"><div class="sh-e-cell"><div class="sh-e-lbl">In Service Calls</div><div class="sh-e-val" id="sh-isc">0</div></div></div>
+          </div>
+        <div class="sh-section-lbl">Access</div>
+          <div class="sh-card">
+            <div class="sh-card-hdr"><span class="sh-card-t">Payer Mix</span><span class="sh-card-s">3M · as of 04/30</span></div>
+            <div class="donut-row">
+              <svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="21" fill="none" stroke="#2E86C1" stroke-width="12"/><text x="28" y="32" text-anchor="middle" font-size="9" font-weight="700" fill="#1A6FA3">100%</text></svg>
+              <div class="donut-legend">
+                <div class="leg-item"><span class="leg-dot" style="background:#2E86C1;"></span>Commercial · 100%</div>
+                <div class="leg-item"><span class="leg-dot" style="background:var(--slate-200);"></span>Medicare · 0%</div>
+              </div>
+            </div>
+            <div style="padding:0 10px 2px;font-size:8px;font-weight:700;color:var(--text-3);">TOP PAYERS</div>
+            <div class="payer-row"><div class="payer-nm">Monarch Specialty Group</div><div class="payer-tp">Commercial</div><div class="payer-vol">115.5</div></div>
+            <div class="payer-row"><div class="payer-nm">CVS Health</div><div class="payer-tp">Commercial</div><div class="payer-vol">16.0</div></div>
+            <div class="payer-row"><div class="payer-nm">Blue Cross Blue Shield</div><div class="payer-tp">Commercial</div><div class="payer-vol">2.7</div></div>
+            <div class="view-more">View all 5 payers →</div>
+          </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /dashboard -->
+
+</div><!-- /app -->
+
+<script>
+const hcpData={
+  james:{name:'James Livingston',role:'Podiatrist · NPI 1801907696',addr:'575 Professional Dr, Lawrenceville GA',seg:'HIGH',segCls:'sh-seg-high',rating:9,sample:'29 Jan 2026',lastCall:'11 Jun 2026',reached:true,ca:2,cm:1,cq:3,c13:3,isc:0,j13:'159.0',jChg:'▲ 10.2',jCls:'k-up',j4:'47.0',bhc:'0,24 19,20 38,42 57,50 75,42 94,28 113,34 132,26 151,32 170,30 189,38 207,18 240,12',mkt:'0,44 20,43 40,44 60,42 80,41 100,40 120,39 140,38 160,37 180,36 200,35 220,34 240,33'},
+  sonya:{name:'Sonya Bellamy',role:'Dermatologist · NPI 1234500001',addr:'820 Medical Pkwy, Atlanta GA',seg:'HIGH',segCls:'sh-seg-high',rating:8,sample:'15 Oct 2025',lastCall:'24 Jul 2025',reached:false,ca:2,cm:0,cq:1,c13:1,isc:0,j13:'44.0',jChg:'▲ 3.5',jCls:'k-up',j4:'14.0',bhc:'0,28 19,24 38,42 57,50 75,42 94,31 113,36 132,29 151,34 170,32 189,39 207,23 240,18',mkt:'0,44 20,43 40,44 60,42 80,42 100,41 120,40 140,40 160,39 180,38 200,38 220,37 240,36'},
+  reagon:{name:'Reagon Morgan',role:'NP/PA · NPI 1234500005',addr:'309 Health Way, Alpharetta GA',seg:'MED',segCls:'sh-seg-med',rating:7,sample:'12 Apr 2026',lastCall:'23 Apr 2026',reached:false,ca:2,cm:0,cq:1,c13:2,isc:0,j13:'28.0',jChg:'▲ 2.0',jCls:'k-up',j4:'8.0',bhc:'0,30 19,27 38,42 57,50 75,42 94,33 113,37 132,31 151,36 170,34 189,40 207,26 240,22',mkt:'0,44 20,43 40,44 60,43 80,42 100,42 120,41 140,41 160,40 180,40 200,39 220,39 240,38'},
+  catherine:{name:'Catherine Carlson',role:'NP/PA · NPI 1234500006',addr:'770 Wellness Blvd, Tucker GA',seg:'LOW',segCls:'sh-seg-low',rating:2,sample:'—',lastCall:'—',reached:false,ca:2,cm:0,cq:0,c13:0,isc:0,j13:'8.0',jChg:'▲ 0.5',jCls:'k-up',j4:'2.5',bhc:'0,34 19,32 38,42 57,48 75,42 94,36 113,38 132,34 151,38 170,36 189,40 207,30 240,28',mkt:'0,46 20,46 40,46 60,45 80,45 100,45 120,45 140,44 160,44 180,44 200,44 220,44 240,44'},
+};
+const segClsMap={HIGH:'sh-seg-high',MED:'sh-seg-med',LOW:'sh-seg-low',OTHERS:'sh-seg-others'};
+
+function enterDashboard(){
+  document.getElementById('home').classList.add('hidden');
+  const d=document.getElementById('dashboard');d.classList.add('visible');
+  setTimeout(equalizeOverview,50);
+}
+function goHome(){
+  document.getElementById('dashboard').classList.remove('visible');
+  document.getElementById('home').classList.remove('hidden');
+}
+function switchTab(id,el){
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('visible'));
+  if(el)el.classList.add('active');
+  const sec=document.getElementById('sec-'+id);
+  if(sec)sec.classList.add('visible');
+  if(id==='overview')setTimeout(equalizeOverview,50);
+}
+
+function openSheet(key){
+  const d=hcpData[key];if(!d)return;
+  document.getElementById('sh-name').textContent=d.name;
+  document.getElementById('sh-role').textContent=d.role;
+  document.getElementById('sh-addr').textContent=d.addr;
+  const seg=document.getElementById('sh-seg');
+  seg.textContent=d.seg;seg.className='sh-pill '+(d.segCls||'sh-seg-others');
+  document.getElementById('sh-rating').textContent='Rating: '+d.rating;
+  document.getElementById('sh-sample').textContent=d.sample;
+  document.getElementById('sh-lastcall').textContent=d.lastCall;
+  document.getElementById('sh-ca').textContent=d.ca;
+  document.getElementById('sh-cm').textContent=d.cm;
+  document.getElementById('sh-cq').textContent=d.cq;
+  document.getElementById('sh-c13').textContent=d.c13;
+  document.getElementById('sh-isc').textContent=d.isc;
+  // Set area chart line
+  document.getElementById('sp-bhc').setAttribute('points',d.bhc);
+  // Build polygon for area fill: line points + bottom-right + bottom-left
+  const pts=d.bhc.trim().split(/\s+/);
+  const firstX=pts[0].split(',')[0], lastX=pts[pts.length-1].split(',')[0];
+  const polyPts=d.bhc+' '+lastX+',54 '+firstX+',54';
+  document.getElementById('sp-area').setAttribute('points',polyPts);
+  // Color based on change direction
+  const isUp=d.jChg.includes('▲');
+  const lineEl=document.getElementById('sp-bhc');
+  const areaEl=document.getElementById('sp-area');
+  const lblEl=document.getElementById('sh-trend-label');
+  if(isUp){
+    lineEl.setAttribute('stroke','#1A7A3A');
+    areaEl.setAttribute('fill','url(#shGradGrn)');
+    lblEl.style.color='var(--up)';lblEl.textContent='▲ Growing trend';
+  }else{
+    lineEl.setAttribute('stroke','#C0392B');
+    areaEl.setAttribute('fill','url(#shGradRed)');
+    lblEl.style.color='var(--dn)';lblEl.textContent='▼ Declining trend';
+  }
+  const dot=document.getElementById('sh-r-dot'),lbl=document.getElementById('sh-r-lbl');
+  if(d.reached){dot.style.background='var(--up)';lbl.style.color='var(--up)';lbl.textContent='Reached this period';}
+  else{dot.style.background='var(--dn)';lbl.style.color='var(--dn)';lbl.textContent='Not yet reached';}
+  // Reset to JUBLIA brand tab on open + render its table
+  const tabs=document.querySelectorAll('.sb-tab');
+  tabs.forEach((t,i)=>t.classList.toggle('active',i===0));
+  renderCompTable('JUBLIA');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeSheet(){document.getElementById('overlay').classList.remove('open');}
+
+function shBrandTab(el){
+  document.querySelectorAll('.sb-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  flashSwipeHint();
+}
+const brandCompetitorData={
+  JUBLIA:[
+    {b:'JUBLIA',  trx:'159.0', vol:'+10.2', volUp:true,  ms:'58.5%', msChg:'+2.1%', msUp:true},
+    {b:'CICLOPIROX', trx:'108.3', vol:'-2.4', volUp:false, ms:'39.9%', msChg:'-1.8%', msUp:false},
+    {b:'TERBINAFINE',trx:'4.0',   vol:'+2.0', volUp:true,  ms:'1.5%',  msChg:'+0.2%', msUp:true},
+    {b:'EFINACONAZOLE',trx:'0.3', vol:'-0.1', volUp:false, ms:'0.1%',  msChg:'-0.0%', msUp:false},
+  ],
+  CABTREO:[
+    {b:'CABTREO',     trx:'1.2K', vol:'-307.5', volUp:false, ms:'15.4%', msChg:'-3.8%', msUp:false},
+    {b:'CLINDA BP TOTAL', trx:'2.3K', vol:'-156.2', volUp:false, ms:'29.3%', msChg:'-1.9%', msUp:false},
+    {b:'WINLEVI',     trx:'1.6K', vol:'+502.0', volUp:true,  ms:'20.0%', msChg:'+6.4%', msUp:true},
+    {b:'EPIDUO',      trx:'966.9',vol:'+47.2',  volUp:true,  ms:'12.2%', msChg:'+0.6%', msUp:true},
+    {b:'ARAZLO',      trx:'603.2',vol:'+53.7',  volUp:true,  ms:'7.6%',  msChg:'+0.7%', msUp:true},
+    {b:'AKLIEF',      trx:'495.0',vol:'-206.3', volUp:false, ms:'6.3%',  msChg:'-2.6%', msUp:false},
+    {b:'ADAPALENE',   trx:'436.6',vol:'+67.5',  volUp:true,  ms:'5.5%',  msChg:'+0.9%', msUp:true},
+  ],
+  SILIQ:[
+    {b:'SILIQ',   trx:'3.0',  vol:'-1.0',   volUp:false, ms:'0.0%',  msChg:'-0.0%', volUpZero:true, msUp:false},
+    {b:'SKYRIZI', trx:'2.0K', vol:'+105.1', volUp:true,  ms:'33.9%', msChg:'-0.6%', msUp:false},
+    {b:'BIMZELX', trx:'1.3K', vol:'+207.2', volUp:true,  ms:'21.7%', msChg:'+2.1%', msUp:true},
+    {b:'TREMFYA', trx:'1.1K', vol:'+118.9', volUp:true,  ms:'18.3%', msChg:'+0.8%', msUp:true},
+    {b:'TALTZ',   trx:'1.1K', vol:'+28.6',  volUp:true,  ms:'17.5%', msChg:'-0.8%', msUp:false},
+    {b:'COSENTYX',trx:'413.4',vol:'-6.4',   volUp:false, ms:'6.8%',  msChg:'-0.6%', msUp:false},
+    {b:'STELARA', trx:'89.9', vol:'-36.9',  volUp:false, ms:'1.5%',  msChg:'-0.8%', msUp:false},
+  ],
+};
+function renderCompTable(brand){
+  const rows=brandCompetitorData[brand]||[];
+  const tbody=document.getElementById('sh-comp-tbody');
+  if(!tbody)return;
+  tbody.innerHTML=rows.map(r=>{
+    const volArrow=r.volUp?'<span class="ar-up">▲</span>':'<span class="ar-dn">▼</span>';
+    const msArrow=r.msUp?'<span class="ar-up">▲</span>':'<span class="ar-dn">▼</span>';
+    const volCls=r.volUp?'k-up':'k-dn';
+    const msCls=r.msUp?'k-up':'k-dn';
+    return `<tr><td>${r.b}</td><td>${r.trx}</td><td class="${volCls}">${r.vol} ${volArrow}</td><td>${r.ms}</td><td class="${msCls}">${r.msChg} ${msArrow}</td></tr>`;
+  }).join('');
+  const bl=document.getElementById('sh-comp-brand');
+  if(bl)bl.textContent=brand;
+}
+function shBrandSwitch(dir){
+  const tabs=[...document.querySelectorAll('.sb-tab')];
+  if(!tabs.length)return;
+  let i=tabs.findIndex(t=>t.classList.contains('active'));
+  if(i<0)i=0;
+  let n=(i+dir+tabs.length)%tabs.length;
+  tabs.forEach(t=>t.classList.remove('active'));
+  tabs[n].classList.add('active');
+  const brand=tabs[n].getAttribute('data-brand')||tabs[n].textContent.trim();
+  renderCompTable(brand);
+  const body=document.querySelector('.sh-body');
+  if(body){
+    body.classList.remove('swipe-l','swipe-r');
+    void body.offsetWidth;
+    body.classList.add(dir>0?'swipe-l':'swipe-r');
+  }
+}
+function flashSwipeHint(){
+  const hint=document.querySelector('.sh-swipe-hint');
+  if(!hint)return;
+  hint.classList.add('flash');
+  clearTimeout(window._hintT);
+  window._hintT=setTimeout(()=>hint.classList.remove('flash'),1200);
+}
+(function attachSwipe(){
+  let sx=0,sy=0,tracking=false;
+  document.addEventListener('touchstart',e=>{
+    const b=e.target.closest('.sh-body');
+    if(!b)return;
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;tracking=true;
+  },{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(!tracking)return;tracking=false;
+    const dx=e.changedTouches[0].clientX-sx;
+    const dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5){
+      shBrandSwitch(dx<0?1:-1);
+    }
+  },{passive:true});
+  // Mouse drag fallback for desktop testing
+  let md=false,mx=0;
+  document.addEventListener('mousedown',e=>{
+    if(!e.target.closest('.sh-body'))return;
+    md=true;mx=e.clientX;
+  });
+  document.addEventListener('mouseup',e=>{
+    if(!md)return;md=false;
+    const dx=e.clientX-mx;
+    if(Math.abs(dx)>60)shBrandSwitch(dx<0?1:-1);
+  });
+})();
+
+function equalizeOverview(){
+  const left=document.querySelector('#sec-overview .ov-col:first-child');
+  const right=document.querySelector('#sec-overview .ov-col:last-child');
+  if(!left||!right)return;
+  // Reset
+  right.style.height='auto';
+  requestAnimationFrame(()=>{
+    right.style.height=left.offsetHeight+'px';
+  });
+}
+
+// === Event delegation (avoid inline onclick for CSP-restricted sandboxes) ===
+function _initDelegation(){
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-act]');
+    if(!el) return;
+    var act = el.getAttribute('data-act');
+    try{
+      switch(act){
+        case 'enterDashboard': enterDashboard(); break;
+        case 'goHome': goHome(); break;
+        case 'closeSheet': closeSheet(); break;
+        case 'overlayClick': if(e.target===el) closeSheet(); break;
+        case 'openSheet': openSheet(el.getAttribute('data-key')); break;
+        case 'switchTab': switchTab(el.getAttribute('data-tab'), el); break;
+        case 'togBtn':
+          var parent = el.parentElement;
+          if(parent) parent.querySelectorAll('.tog-btn').forEach(function(b){ b.classList.remove('active'); });
+          el.classList.add('active');
+          break;
+      }
+    }catch(err){
+      console.error('Delegation error for', act, err);
+    }
+  });
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded', _initDelegation);
+}else{
+  _initDelegation();
+}
+
+</script>
+</body>
+</html>
